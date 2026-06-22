@@ -1,6 +1,6 @@
-# Figure code for compound river drought-heatwave analysis
+# Code for compound river drought-heatwave analysis
 
-This repository contains the Python scripts used to generate Figs. 1-5 for the manuscript on global compound river drought-heatwave events.
+This repository contains the Python code used in the manuscript on global compound river drought-heatwave events.
 
 ## Contents
 
@@ -12,7 +12,7 @@ This repository contains the Python scripts used to generate Figs. 1-5 for the m
 
 ## Data inputs
 
-The scripts use processed analysis outputs generated from FutureStreams discharge and river water-temperature simulations, Earth2Observe reference data, river-grid metadata, and derived CDHE metrics. The processed input files are not included in this code-only repository.
+The scripts use processed analysis outputs generated from public input datasets described in the manuscript Data Availability statement. The processed input files are not included in this code repository.
 
 Expected directory layout under `CRDHE_PROJECT_ROOT`:
 
@@ -57,8 +57,8 @@ $env:CRDHE_FIGURE_DIR = "E:\futurestreams\03_Scripts\CRDHE_260330\figures"
 python scripts\fig1_hist_dur_freq.py
 ```
 
-Each script writes a figure file and a text summary to `CRDHE_FIGURE_DIR`.
+Each script writes an output file and a text summary to `CRDHE_FIGURE_DIR`.
 
 ## Notes
 
-These scripts reproduce the final figure rendering from processed analysis products. Raw third-party datasets should be obtained from their original providers as described in the manuscript Data availability statement.
+Raw third-party datasets should be obtained from their original providers as described in the manuscript Data Availability statement.
