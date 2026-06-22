@@ -271,11 +271,11 @@ import io
 buf = io.StringIO()
 
 buf.write("=" * 72 + "\n")
-buf.write(" Figure 4 鈥?Asymmetric Coupling: 螖P(H|D) & 螖P(D|H)\n")
-buf.write(f" (RCP8.5, 2050鈥?079 vs 1979鈥?005)\n")
+buf.write(" Figure 4 - Asymmetric Coupling: Delta P(H|D) & Delta P(D|H)\n")
+buf.write(f" (RCP8.5, 2050-2079 vs 1979-2005)\n")
 buf.write("=" * 72 + "\n\n")
 buf.write(f"Total river pixels: {len(df):,}\n")
-buf.write(f"Basins (鈮MIN_PIX} pixels): {len(basin_agg)}\n\n")
+buf.write(f"Basins (>={MIN_PIX} pixels): {len(basin_agg)}\n\n")
 
 # 鈹€鈹€ Panel A: 螖P(H|D) Map 鈹€鈹€鈹€鈹€鈹€鈹€鈹€鈹€鈹€鈹€鈹€鈹€鈹€鈹€鈹€鈹€鈹€鈹€鈹€鈹€鈹€鈹€鈹€鈹€鈹€鈹€鈹€鈹€鈹€鈹€鈹€鈹€鈹€鈹€鈹€鈹€鈹€鈹€鈹€鈹€鈹€鈹€鈹€鈹€鈹€鈹€鈹€鈹€鈹€
 buf.write("鈹€" * 60 + "\n")
@@ -318,7 +318,7 @@ cont_delta = df.groupby('CONTINENT').agg(
     pct_phd_inc=('delta_p_h_given_d', lambda x: 100*(x > 0).mean()),
     pct_pdh_inc=('delta_p_d_given_h', lambda x: 100*(x > 0).mean()),
 ).sort_values('delta_phd_mean', ascending=False)
-buf.write(f"  {'Continent':<40s} {'n':>6s} {'螖P(H|D)':>10s} {'%鈫?:>6s} {'螖P(D|H)':>10s} {'%鈫?:>6s}\n")
+buf.write(f"  {'Continent':<40s} {'n':>6s} {'dP(H|D)':>10s} {'%inc':>6s} {'dP(D|H)':>10s} {'%inc':>6s}\n")
 for cont, row in cont_delta.iterrows():
     buf.write(f"  {str(cont)[:40]:<40s} {row['n']:>6.0f} "
               f"{row['delta_phd_mean']:>+10.4f} {row['pct_phd_inc']:>5.1f}% "
@@ -342,7 +342,7 @@ for _, row in top_pdh.tail(10).iloc[::-1].iterrows():
               f"螖={row['delta_pdh']:+.4f}  ({row['CONTINENT']})\n")
 
 # Basin-level summary stats
-buf.write("\n  Basin-level summary (all basins 鈮?0 pixels):\n")
+buf.write(f"\n  Basin-level summary (all basins >={MIN_PIX} pixels):\n")
 buf.write(f"    螖P(H|D): mean={basin_agg['delta_phd'].mean():+.4f}, "
           f"median={basin_agg['delta_phd'].median():+.4f}, "
           f"%>0={100*(basin_agg['delta_phd']>0).mean():.1f}%\n")

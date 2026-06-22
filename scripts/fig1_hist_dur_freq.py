@@ -285,13 +285,13 @@ import io
 buf = io.StringIO()
 
 buf.write("=" * 72 + "\n")
-buf.write(" Figure 1 鈥?Historical CRDHE Duration & Frequency (1979鈥?005, w3/p90)\n")
+buf.write(" Figure 1 - Historical CRDHE Duration & Frequency (1979-2005, w3/p90)\n")
 buf.write("=" * 72 + "\n\n")
 buf.write(f"Total river pixels: {len(df):,}\n\n")
 
 # 鈹€鈹€ Panel A & B: Duration 鈹€鈹€鈹€鈹€鈹€鈹€鈹€鈹€鈹€鈹€鈹€鈹€鈹€鈹€鈹€鈹€鈹€鈹€鈹€鈹€鈹€鈹€鈹€鈹€鈹€鈹€鈹€鈹€鈹€鈹€鈹€鈹€鈹€鈹€鈹€鈹€鈹€鈹€鈹€鈹€鈹€鈹€鈹€鈹€鈹€鈹€鈹€鈹€鈹€
 buf.write("鈹€" * 60 + "\n")
-buf.write("Panel A/B: Mean Annual CRDHE Duration (weeks yr鈦宦?\n")
+buf.write("Panel A/B: Mean Annual CRDHE Duration (weeks yr-1)\n")
 buf.write("鈹€" * 60 + "\n")
 v_dur = df['mn_dur'].dropna()
 buf.write(f"  Global mean:   {v_dur.mean():.4f}\n")
@@ -308,13 +308,13 @@ lt_dur = lat_t.dropna(subset=['dur_mean'])
 if not lt_dur.empty:
     mx = lt_dur.loc[lt_dur['dur_mean'].idxmax()]
     mn = lt_dur.loc[lt_dur['dur_mean'].idxmin()]
-    buf.write(f"  Lat-band peak:   {mx['dur_mean']:.4f} weeks yr鈦宦?@ {mx['lat_center_deg']:.1f}掳\n")
-    buf.write(f"  Lat-band trough: {mn['dur_mean']:.4f} weeks yr鈦宦?@ {mn['lat_center_deg']:.1f}掳\n")
+    buf.write(f"  Lat-band peak:   {mx['dur_mean']:.4f} weeks yr-1 @ {mx['lat_center_deg']:.1f} deg\n")
+    buf.write(f"  Lat-band trough: {mn['dur_mean']:.4f} weeks yr-1 @ {mn['lat_center_deg']:.1f} deg\n")
     # High-value continuous bands (> global mean)
     high_bands = lt_dur[lt_dur['dur_mean'] > v_dur.mean()]
     if not high_bands.empty:
-        buf.write(f"  Lat bands > global mean: {high_bands['lat_center_deg'].min():.0f}掳 "
-                  f"to {high_bands['lat_center_deg'].max():.0f}掳 "
+        buf.write(f"  Lat bands > global mean: {high_bands['lat_center_deg'].min():.0f} deg "
+                  f"to {high_bands['lat_center_deg'].max():.0f} deg "
                   f"({len(high_bands)} bands)\n")
 
 # Basin Top-10
@@ -326,12 +326,12 @@ if os.path.exists(BASIN_CSV):
     top10_dur = bs_t_f1.nlargest(10, 'mean_dur_mean')
     for i, (_, row) in enumerate(top10_dur.iterrows()):
         buf.write(f"    {i+1:>2}. {str(row['RIVERBASIN'])[:28]:<28s} "
-                  f"{row['mean_dur_mean']:.4f} weeks yr鈦宦? "
+                  f"{row['mean_dur_mean']:.4f} weeks yr-1 "
                   f"({row.get('CONTINENT', 'N/A')})\n")
 
 # 鈹€鈹€ Panel C & D: Frequency 鈹€鈹€鈹€鈹€鈹€鈹€鈹€鈹€鈹€鈹€鈹€鈹€鈹€鈹€鈹€鈹€鈹€鈹€鈹€鈹€鈹€鈹€鈹€鈹€鈹€鈹€鈹€鈹€鈹€鈹€鈹€鈹€鈹€鈹€鈹€鈹€鈹€鈹€鈹€鈹€鈹€鈹€鈹€鈹€鈹€鈹€鈹€鈹€
 buf.write("\n" + "鈹€" * 60 + "\n")
-buf.write("Panel C/D: Mean Annual CRDHE Frequency (events yr鈦宦?\n")
+buf.write("Panel C/D: Mean Annual CRDHE Frequency (events yr-1)\n")
 buf.write("鈹€" * 60 + "\n")
 v_freq = df['mn_freq'].dropna()
 buf.write(f"  Global mean:   {v_freq.mean():.4f}\n")
@@ -347,12 +347,12 @@ lt_freq = lat_t.dropna(subset=['freq_mean'])
 if not lt_freq.empty:
     mx = lt_freq.loc[lt_freq['freq_mean'].idxmax()]
     mn = lt_freq.loc[lt_freq['freq_mean'].idxmin()]
-    buf.write(f"  Lat-band peak:   {mx['freq_mean']:.4f} events yr鈦宦?@ {mx['lat_center_deg']:.1f}掳\n")
-    buf.write(f"  Lat-band trough: {mn['freq_mean']:.4f} events yr鈦宦?@ {mn['lat_center_deg']:.1f}掳\n")
+    buf.write(f"  Lat-band peak:   {mx['freq_mean']:.4f} events yr-1 @ {mx['lat_center_deg']:.1f} deg\n")
+    buf.write(f"  Lat-band trough: {mn['freq_mean']:.4f} events yr-1 @ {mn['lat_center_deg']:.1f} deg\n")
     high_bands = lt_freq[lt_freq['freq_mean'] > v_freq.mean()]
     if not high_bands.empty:
-        buf.write(f"  Lat bands > global mean: {high_bands['lat_center_deg'].min():.0f}掳 "
-                  f"to {high_bands['lat_center_deg'].max():.0f}掳 "
+        buf.write(f"  Lat bands > global mean: {high_bands['lat_center_deg'].min():.0f} deg "
+                  f"to {high_bands['lat_center_deg'].max():.0f} deg "
                   f"({len(high_bands)} bands)\n")
 
 if os.path.exists(BASIN_CSV):
@@ -360,7 +360,7 @@ if os.path.exists(BASIN_CSV):
     top10_freq = bs_t_f1.nlargest(10, 'mean_freq_mean')
     for i, (_, row) in enumerate(top10_freq.iterrows()):
         buf.write(f"    {i+1:>2}. {str(row['RIVERBASIN'])[:28]:<28s} "
-                  f"{row['mean_freq_mean']:.4f} events yr鈦宦? "
+                  f"{row['mean_freq_mean']:.4f} events yr-1 "
                   f"({row.get('CONTINENT', 'N/A')})\n")
 
 buf.write("\n" + "=" * 72 + "\n")

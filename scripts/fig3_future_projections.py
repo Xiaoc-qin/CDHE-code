@@ -71,10 +71,10 @@ print("Loading annual metrics for time series ...")
 
 # Variables to extract: (feature_name, label, unit). Int_* are mean event intensities.
 TS_VARS = [
-    ('Dur_C',       'Duration',          'weeks yr鈦宦?),
-    ('Freq_C',      'Frequency',         'events yr鈦宦?),
-    ('Int_H',       'Heatwave intensity','掳C'),
-    ('Int_D',       'Drought intensity', 'm鲁 s鈦宦?),
+    ('Dur_C',       'Duration',          'weeks yr-1'),
+    ('Freq_C',      'Frequency',         'events yr-1'),
+    ('Int_H',       'Heatwave intensity','degC'),
+    ('Int_D',       'Drought intensity', 'm3 s-1'),
 ]
 
 ANOMALY_VARS = {'Int_H', 'Int_D'}
@@ -123,7 +123,7 @@ hist_ts = {}
 for vn, vl, vu in TS_VARS:
     yrs, vals = load_annual_global_mean(hist_file, vn)
     hist_ts[vn] = (yrs, vals)
-    print(f"  E2O_hist {vl}: {yrs[0]}鈥搟yrs[-1]}, mean={np.nanmean(vals):.3f} {vu}")
+    print(f"  E2O_hist {vl}: {yrs[0]}-{yrs[-1]}, mean={np.nanmean(vals):.3f} {vu}")
 
 # Load GCM 脳 RCP
 gcm_ts = {}   # {var: {rcp: {model: (years, vals)}}}
@@ -189,8 +189,8 @@ fy52_grid = map_to_grid(fy_52)
 
 n26 = np.sum(np.isfinite(fy26_grid))
 n52 = np.sum(np.isfinite(fy52_grid))
-print(f"  鈮?6 wk: {n26:,} pixels ({n26/len(grid)*100:.1f}%)")
-print(f"  鈮?2 wk: {n52:,} pixels ({n52/len(grid)*100:.1f}%)")
+print(f"  >=26 wk: {n26:,} pixels ({n26/len(grid)*100:.1f}%)")
+print(f"  >=52 wk: {n52:,} pixels ({n52/len(grid)*100:.1f}%)")
 
 # ==============================================================================
 # SECTION 3: BIVARIATE 螖 INTENSITY DATA (Map G)
@@ -684,7 +684,7 @@ import io
 buf = io.StringIO()
 
 buf.write("=" * 72 + "\n")
-buf.write(" Figure 3 鈥?Future CRDHE Projections (w3/p90)\n")
+buf.write(" Figure 3 - Future CRDHE Projections (w3/p90)\n")
 buf.write("=" * 72 + "\n\n")
 buf.write(f"GCMs: {', '.join(MODELS)}\n")
 buf.write(f"RCPs: {', '.join(RCP_LABELS[r] for r in RCPS)}\n")
@@ -692,25 +692,25 @@ buf.write(f"Total river pixels: {len(grid):,}\n\n")
 
 # 鈹€鈹€ Panels A鈥揇: Time Series 鈹€鈹€鈹€鈹€鈹€鈹€鈹€鈹€鈹€鈹€鈹€鈹€鈹€鈹€鈹€鈹€鈹€鈹€鈹€鈹€鈹€鈹€鈹€鈹€鈹€鈹€鈹€鈹€鈹€鈹€鈹€鈹€鈹€鈹€鈹€鈹€鈹€鈹€鈹€鈹€鈹€鈹€鈹€鈹€鈹€鈹€
 buf.write("鈹€" * 60 + "\n")
-buf.write("Panels A鈥揇: Time Series\n")
+buf.write("Panels A-D: Time Series\n")
 buf.write("鈹€" * 60 + "\n")
 for vn, vl, vu in TS_VARS:
     yrs_h, vals_h = hist_ts[vn]
-    summary_label = '螖 heatwave intensity' if vn == 'Int_H' else (
-        '螖 drought intensity' if vn == 'Int_D' else vl)
+    summary_label = 'Delta heatwave intensity' if vn == 'Int_H' else (
+        'Delta drought intensity' if vn == 'Int_D' else vl)
     hist_mean = baseline_mean(yrs_h, vals_h)
     buf.write(f"\n  {summary_label} ({vu}):\n")
     if vn in ANOMALY_VARS:
-        buf.write(f"    Historical baseline (1979鈥?005) set to: 0.0000\n")
+        buf.write(f"    Historical baseline (1979-2005) set to: 0.0000\n")
         buf.write(f"    Raw E2O historical mean: {hist_mean:.4f} {vu}\n")
     else:
-        buf.write(f"    Historical (1979鈥?005) mean: {hist_mean:.4f}\n")
+        buf.write(f"    Historical (1979-2005) mean: {hist_mean:.4f}\n")
     for rcp in RCPS:
         gcm_data = gcm_ts[vn][rcp]
         # early (2006-2035), mid (2036-2065), late (2050-2079)
-        for period_name, py1, py2 in [("early 2006鈥?035", 2006, 2035),
-                                       ("mid   2036鈥?065", 2036, 2065),
-                                       ("late  2050鈥?079", 2050, 2079)]:
+        for period_name, py1, py2 in [("early 2006-2035", 2006, 2035),
+                                       ("mid   2036-2065", 2036, 2065),
+                                       ("late  2050-2079", 2050, 2079)]:
             fut_means = []
             for m in MODELS:
                 y, v = gcm_data[m]
@@ -729,27 +729,27 @@ for vn, vl, vu in TS_VARS:
                     change = ens_med - hist_mean
                     pct_change = change / hist_mean * 100 if hist_mean != 0 else np.nan
                     buf.write(f"    {RCP_LABELS[rcp]} {period_name}: "
-                              f"median={ens_med:.4f} (螖={change:+.4f}, {pct_change:+.1f}%, "
+                              f"median={ens_med:.4f} (delta={change:+.4f}, {pct_change:+.1f}%, "
                               f"GCM IQR={ens_iqr:.4f})\n")
 
 # 鈹€鈹€ Panels E & F: First-Year Maps 鈹€鈹€鈹€鈹€鈹€鈹€鈹€鈹€鈹€鈹€鈹€鈹€鈹€鈹€鈹€鈹€鈹€鈹€鈹€鈹€鈹€鈹€鈹€鈹€鈹€鈹€鈹€鈹€鈹€鈹€鈹€鈹€鈹€鈹€鈹€鈹€鈹€鈹€鈹€鈹€
 buf.write("\n" + "鈹€" * 60 + "\n")
 buf.write("Panels E & F: First-Year Cumulative Duration Maps\n")
 buf.write("鈹€" * 60 + "\n")
-for label, fy_data, thresh in [('Panel E (鈮?6 wk)', fy26_grid, 26),
-                                ('Panel F (鈮?2 wk)', fy52_grid, 52)]:
+for label, fy_data, thresh in [('Panel E (>=26 wk)', fy26_grid, 26),
+                                ('Panel F (>=52 wk)', fy52_grid, 52)]:
     v = fy_data[np.isfinite(fy_data)]
     n = len(v)
     pct = n / len(grid) * 100
     buf.write(f"\n  {label}:\n")
     buf.write(f"    Pixels reaching threshold: {n:,} / {len(grid):,} ({pct:.1f}%)\n")
     if n > 0:
-        buf.write(f"    Year range: {v.min():.0f} 鈥?{v.max():.0f}\n")
+        buf.write(f"    Year range: {v.min():.0f}-{v.max():.0f}\n")
         buf.write(f"    Median: {np.median(v):.0f}, Mean: {np.mean(v):.1f}\n")
         buf.write(f"    P10: {np.percentile(v, 10):.0f}, P90: {np.percentile(v, 90):.0f}\n")
         for yr_cut in [2020, 2030, 2050]:
             n_early = np.sum(v <= yr_cut)
-            buf.write(f"    Pixels 鈮yr_cut}: {n_early:,} ({n_early/n*100:.1f}%)\n")
+            buf.write(f"    Pixels <= {yr_cut}: {n_early:,} ({n_early/n*100:.1f}%)\n")
 
     # Basin breakdown
     basin_fy = grid[['RIVERBASIN', 'CONTINENT']].copy()
@@ -766,8 +766,8 @@ buf.write("\n" + "鈹€" * 60 + "\n")
 buf.write("Panel G: Bivariate 螖 Intensity (model-relative, RCP8.5)\n")
 buf.write("鈹€" * 60 + "\n")
 buf.write(f"  Valid pixels: {len(biv_valid):,}\n")
-for label, col, unit in [("螖 Heatwave intensity", "delta_H", "掳C"),
-                          ("螖 Drought intensity",  "delta_D", "m鲁 s鈦宦?)]:
+for label, col, unit in [("Delta Heatwave intensity", "delta_H", "degC"),
+                          ("Delta Drought intensity",  "delta_D", "m3 s-1")]:
     v = biv_valid[col].values
     fin = v[np.isfinite(v)]
     buf.write(f"\n  {label} ({unit}):\n")
@@ -784,8 +784,8 @@ buf.write("鈹€" * 60 + "\n")
 for rcp in RCPS:
     prof = lat_delta[rcp]
     for var_label, col, unit in [
-        ("Heatwave intensity", "delta_H_mean", "掳C"),
-        ("Drought intensity",  "delta_D_mean", "m鲁 s鈦宦?)]:
+        ("Heatwave intensity", "delta_H_mean", "degC"),
+        ("Drought intensity",  "delta_D_mean", "m3 s-1")]:
         delta = prof[col].values
         buf.write(f"  {RCP_LABELS[rcp]} 螖{var_label}: "
                   f"mean={np.nanmean(delta):+.4f} {unit}, "

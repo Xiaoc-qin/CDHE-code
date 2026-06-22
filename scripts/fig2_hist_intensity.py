@@ -440,7 +440,7 @@ import io
 buf = io.StringIO()
 
 buf.write("=" * 72 + "\n")
-buf.write(" Figure 2 鈥?Historical CRDHE Intensity (1979鈥?005, w3/p90)\n")
+buf.write(" Figure 2 - Historical CRDHE Intensity (1979-2005, w3/p90)\n")
 buf.write("=" * 72 + "\n\n")
 buf.write(f"Total river pixels: {len(df):,}\n")
 buf.write(f"Basins plotted: {len(bs)}\n\n")
@@ -449,8 +449,8 @@ buf.write(f"Basins plotted: {len(bs)}\n\n")
 buf.write("鈹€" * 60 + "\n")
 buf.write("Panel A: Bivariate Map 鈥?HW 脳 Drought Intensity\n")
 buf.write("鈹€" * 60 + "\n")
-for label, col, unit in [("Heatwave intensity", "mn_intH", "掳C"),
-                          ("Drought intensity",  "mn_intD", "m鲁 s鈦宦?)]:
+for label, col, unit in [("Heatwave intensity", "mn_intH", "degC"),
+                          ("Drought intensity",  "mn_intD", "m3 s-1")]:
     v = df[col].dropna()
     buf.write(f"\n  {label} ({unit}):\n")
     buf.write(f"    Global mean:   {v.mean():.4f}\n")
@@ -475,32 +475,32 @@ if mask.sum() > 10:
 buf.write("\n" + "鈹€" * 60 + "\n")
 buf.write("Panel B: Latitudinal Profile\n")
 buf.write("鈹€" * 60 + "\n")
-for label, col, unit in [("HW intensity", "int_H_mean", "掳C"),
-                          ("Drought intensity", "int_D_mean", "m鲁 s鈦宦?)]:
+for label, col, unit in [("HW intensity", "int_H_mean", "degC"),
+                          ("Drought intensity", "int_D_mean", "m3 s-1")]:
     lt_sub = lat_t.dropna(subset=[col])
     if lt_sub.empty:
         continue
     mx = lt_sub.loc[lt_sub[col].idxmax()]
     mn = lt_sub.loc[lt_sub[col].idxmin()]
     buf.write(f"\n  {label} ({unit}):\n")
-    buf.write(f"    Lat-band peak:   {mx[col]:.4f} @ {mx['lat_center_deg']:.1f}掳\n")
-    buf.write(f"    Lat-band trough: {mn[col]:.4f} @ {mn['lat_center_deg']:.1f}掳\n")
+    buf.write(f"    Lat-band peak:   {mx[col]:.4f} @ {mx['lat_center_deg']:.1f} deg\n")
+    buf.write(f"    Lat-band trough: {mn[col]:.4f} @ {mn['lat_center_deg']:.1f} deg\n")
 
 # 鈹€鈹€ Panel C: Basin Bar Chart 鈹€鈹€鈹€鈹€鈹€鈹€鈹€鈹€鈹€鈹€鈹€鈹€鈹€鈹€鈹€鈹€鈹€鈹€鈹€鈹€鈹€鈹€鈹€鈹€鈹€鈹€鈹€鈹€鈹€鈹€鈹€鈹€鈹€鈹€鈹€鈹€鈹€鈹€鈹€鈹€鈹€鈹€鈹€鈹€鈹€
 buf.write("\n" + "鈹€" * 60 + "\n")
 buf.write("Panel C: Basin Ranking\n")
 buf.write("鈹€" * 60 + "\n")
-buf.write(f"  Basin-average HW intensity:  mean={bs_hw['hw_mean'].mean():.4f} 掳C\n")
-buf.write(f"  Basin-average Dro intensity: mean={bs_dro['dro_mean'].mean():.1f} m鲁 s鈦宦筡n")
+buf.write(f"  Basin-average HW intensity:  mean={bs_hw['hw_mean'].mean():.4f} degC\n")
+buf.write(f"  Basin-average Dro intensity: mean={bs_dro['dro_mean'].mean():.1f} m3 s-1\n")
 
 buf.write("\n  Top 10 basins (Heatwave intensity):\n")
 for i, (_, row) in enumerate(bs_hw.head(10).iterrows()):
     buf.write(f"    {i+1:>2}. {clean_name(row['RIVERBASIN'])[:28]:<28s} "
-              f"{row['hw_mean']:.4f} 掳C  ({row.get('CONTINENT', 'N/A')})\n")
+              f"{row['hw_mean']:.4f} degC  ({row.get('CONTINENT', 'N/A')})\n")
 buf.write("\n  Top 10 basins (Drought intensity):\n")
 for i, (_, row) in enumerate(bs_dro.head(10).iterrows()):
     buf.write(f"    {i+1:>2}. {clean_name(row['RIVERBASIN'])[:28]:<28s} "
-              f"{row['dro_mean']:.1f} m鲁 s鈦宦? ({row.get('CONTINENT', 'N/A')})\n")
+              f"{row['dro_mean']:.1f} m3 s-1 ({row.get('CONTINENT', 'N/A')})\n")
 
 # Continent distribution of top 100
 buf.write("\n  Top 100 basins 鈥?Continent distribution (HW):\n")
@@ -526,7 +526,7 @@ if len(bs_scat) > 5:
 buf.write("\n  Top 5 outliers (HW or Drought):\n")
 for _, row in outliers.iterrows():
     buf.write(f"    {clean_name(row['RIVERBASIN'])[:28]:<28s}  "
-              f"HW={row['hw_mean']:.4f}掳C  Dro={row['dro_mean']:.1f} m鲁 s鈦宦筡n")
+              f"HW={row['hw_mean']:.4f} degC  Dro={row['dro_mean']:.1f} m3 s-1\n")
 
 buf.write("\n" + "=" * 72 + "\n")
 

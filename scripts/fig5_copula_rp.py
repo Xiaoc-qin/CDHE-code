@@ -167,7 +167,7 @@ MIN_PX = 10
 ba100_valid = ba100[ba100['n_pixels'] >= MIN_PX].copy()
 # Clean basin names for display
 ba100_valid['basin_short'] = ba100_valid['RIVERBASIN'].apply(_clean_basin_name)
-print(f"    Basins with 鈮MIN_PX} robust pixels: {len(ba100_valid)}")
+print(f"    Basins with >={MIN_PX} robust pixels: {len(ba100_valid)}")
 
 # Helper: pick representative pixel (robust, closest to basin median ratio)
 # Uses basin-level median ratio for display, pixel for copula contours
@@ -503,8 +503,8 @@ import io
 buf = io.StringIO()
 
 buf.write("=" * 72 + "\n")
-buf.write(" Figure 5 鈥?Copula Return Period Acceleration\n")
-buf.write(f" (RCP8.5, {FUT_Y.replace('_','鈥?)} vs Historical)\n")
+buf.write(" Figure 5 - Copula Return Period Acceleration\n")
+buf.write(f" (RCP8.5, {FUT_Y.replace('_','-')} vs Historical)\n")
 buf.write("=" * 72 + "\n\n")
 buf.write(f"Target RPs: {TARGET_RPS}\n")
 buf.write(f"Total river pixels in grid: {len(grid):,}\n\n")
@@ -525,7 +525,7 @@ buf.write(f"  % accelerated (ratio > 1): {100*(v > 1).mean():.1f}%\n")
 if 'robust' in df100.columns:
     n_rob = int(df100['robust'].sum())
     buf.write(f"  Robust (90% CI excl 1.0): {n_rob:,} ({100*n_rob/len(v):.1f}%)\n")
-buf.write(f"  Median T_fut (100 yr 鈫?: {df100['T_fut'].median():.1f} yr\n")
+buf.write(f"  Median T_fut for historical 100-yr event: {df100['T_fut'].median():.1f} yr\n")
 
 # 鈹€鈹€ Per-RP Summary Table 鈹€鈹€鈹€鈹€鈹€鈹€鈹€鈹€鈹€鈹€鈹€鈹€鈹€鈹€鈹€鈹€鈹€鈹€鈹€鈹€鈹€鈹€鈹€鈹€鈹€鈹€鈹€鈹€鈹€鈹€鈹€鈹€鈹€鈹€鈹€鈹€鈹€鈹€鈹€鈹€鈹€鈹€鈹€鈹€鈹€鈹€鈹€鈹€鈹€
 buf.write("\n" + "鈹€" * 60 + "\n")
